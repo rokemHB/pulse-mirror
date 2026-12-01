@@ -1,5 +1,5 @@
 # pulse-mirror: one image for the API/dashboard, the scheduler and the CLI.
-FROM python:3.13-slim-trixie AS build
+FROM python:3.15-slim-trixie AS build
 COPY --from=ghcr.io/astral-sh/uv:0.13.4 /uv /usr/local/bin/uv
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never
 WORKDIR /app
@@ -9,7 +9,7 @@ RUN uv sync --locked --no-dev --no-install-project
 COPY src ./src
 RUN uv sync --locked --no-dev --no-editable
 
-FROM python:3.13-slim-trixie
+FROM python:3.15-slim-trixie
 LABEL org.opencontainers.image.title="pulse-mirror" \
       org.opencontainers.image.description="A local mirror of your Garmin data, visualized your way" \
       org.opencontainers.image.source="https://github.com/rokemHB/pulse-mirror" \
