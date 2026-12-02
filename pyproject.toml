@@ -9,7 +9,7 @@ requires-python = ">=3.13"
 dependencies = [
     # Exact pins on purpose: the Garmin login is unofficial and minor releases
     # change behaviour. Update only via reviewed Dependabot PRs (see CLAUDE.md).
-    "garminconnect==0.3.20",
+    "garminconnect==0.3.21",
     "curl-cffi==0.17.0",
     "fastapi>=0.165.0",
     "uvicorn>=0.54.0",
